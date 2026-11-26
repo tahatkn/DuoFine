@@ -30,8 +30,10 @@ for (const rel of listHtml()) {
   let kicker = "duofine.com";
   if (rel.startsWith("blog/") && rel !== "blog/index.html") kicker = "Engineering notes · " + (meta(html, "article:tag", true) || "");
   else if (rel === "blog/index.html") kicker = "Engineering notes";
-  else if (rel.startsWith("work/")) kicker = "Case study";
-  else if (rel.startsWith("tr/")) kicker = "Ürün mühendisliği stüdyosu";
+  else if (rel.startsWith("work/")) kicker = "Our work";
+  else if (rel.startsWith("tr/projeler/")) kicker = "Projelerimiz";
+  else if (rel.startsWith("tr/")) kicker = "Danışmanlık ve yazılım";
+  else if (rel === "index.html") kicker = "Consulting & software";
   const date = meta(html, "article:published_time", true);
   jobs.push({ slug, title: t, kicker, date, rel });
 }

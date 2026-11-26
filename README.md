@@ -21,7 +21,7 @@ Yapılmazsa HTML 2 saate kadar eski kalır (bkz. `CLOUDFLARE-SETUP.md`).
 |---|---|
 | `index.html`, `tr/index.html` | Ana sayfa (EN / TR) |
 | `blog/*/index.html` | Mühendislik notları |
-| `work/*/index.html` | Vaka çalışmaları |
+| `work/*/index.html`, `tr/projeler/*/index.html` | Proje sayfaları (EN / TR) |
 | `privacypolicy.html` | Kullanım koşulları + gizlilik, 16 dil tek sayfada (`legal-switcher.js`) |
 | `delete-account.html` | Google Play hesap silme adresi |
 | `activate.html`, `email_change.html`, `password_change.html` | Common Ground uygulamasının e-posta akışları — **canlı**; aşağıya bak |
