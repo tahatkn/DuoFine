@@ -307,8 +307,43 @@ html[lang="tr"] .hero h1{font-size:clamp(1.9rem,.5rem + 3.6vw,3.2rem)}
   html[lang="tr"] .hero-visual{max-width:460px}
 }
 
-/* Kapak görseli: gerçek projelerden ekran kolajı (tarayıcı + telefon) */
+/* Kapak görseli: DuoFine sembolü, yörüngeler ve hizmet etiketleri (müşteri ekranı değil) */
 .hero-visual{max-width:600px;margin-inline:auto;width:100%;min-width:0}
+.hero-mark{position:relative;width:100%;max-width:470px;aspect-ratio:1;margin-inline:auto}
+.hm-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hm-orbit{fill:none;stroke:var(--band-line);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
+.hm-orbit-in{stroke:rgba(107,135,255,.38);stroke-dasharray:none;stroke-width:1}
+.hm-sat{fill:var(--band-brand)}
+.hm-sat-2{fill:#9FE3C1}
+.hm-spin{transform-box:view-box;transform-origin:200px 200px}
+.hm-logo{filter:drop-shadow(0 10px 30px rgba(67,100,247,.45))}
+.hm-chips{position:absolute;inset:0;list-style:none;margin:0;padding:0;pointer-events:none}
+.hm-chip{
+  position:absolute;display:inline-flex;align-items:center;gap:var(--s2);white-space:nowrap;
+  padding:var(--s2) var(--s4) var(--s2) var(--s2);border-radius:var(--r-full);
+  background:rgba(17,24,48,.86);border:1px solid var(--band-line);color:var(--band-ink);
+  font-size:var(--t-xs);font-weight:600;letter-spacing:.01em;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.hm-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(107,135,255,.16);color:var(--band-brand)}
+.hm-ic svg{width:17px;height:17px}
+.hm-chip-1{top:9%;left:-2%}
+.hm-chip-2{top:23%;right:-4%}
+.hm-chip-3{bottom:21%;left:-5%}
+.hm-chip-4{bottom:7%;right:2%}
+@media (prefers-reduced-motion:no-preference){
+  .hm-spin{animation:hm-spin 60s linear infinite}
+  .hm-spin-rev{animation-duration:90s;animation-direction:reverse}
+  .js .hm-p{stroke-dasharray:1;stroke-dashoffset:1;animation:hm-draw 1.3s var(--ease) .25s forwards}
+  .js .hm-p2{animation-delay:.55s}
+  .hm-chip{animation:hm-float 7s ease-in-out infinite}
+  .hm-chip-2{animation-delay:-1.8s}
+  .hm-chip-3{animation-delay:-3.6s}
+  .hm-chip-4{animation-delay:-5.2s}
+}
+@keyframes hm-spin{to{transform:rotate(360deg)}}
+@keyframes hm-draw{to{stroke-dashoffset:0}}
+@keyframes hm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 
 /* Giriş: h1 hiç animasyon almaz (LCP), diğerleri kısa ve composited */
 @keyframes fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -417,22 +452,93 @@ html[lang="tr"] .hero h1{font-size:clamp(1.9rem,.5rem + 3.6vw,3.2rem)}
 }
 .award svg{width:14px;height:14px;color:var(--brand);flex:none}
 
-/* ---------- 12b. Ekran görüntüleri ve Common Ground afişleri ----------
-   Proje ekranı tarayıcı çerçevesinde; Common Ground için mağaza tanıtım afişleri. */
-.shots{margin:0}
-.shot-desk{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--e3)}
-.shot-desk::before{
+/* ---------- 12b. Common Ground afişleri ve uygulama ekranları (telefon oranı) ---------- */
+.poster img,.phone img{width:100%;aspect-ratio:300/533;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--e2);background:var(--surface-2)}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin:0}
+.phone{display:block;border-radius:var(--r-lg);transition:transform .35s var(--ease)}
+.phone:focus-visible{outline:2px solid var(--brand-text);outline-offset:3px}
+@media (hover:hover){.phone:hover{transform:translateY(-4px)}}
+.app-shots{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:var(--s5)}
+
+/* ---------- 12b-2. Proje galerisi ----------
+   Büyük ana ekran + altında üç küçük ekran. Her biri büyük görsele bağlanır,
+   script.js tıklamada ışık kutusunu açar. */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);list-style:none;margin:0;padding:0}
+.gallery-item{min-width:0}
+.gallery-item.is-main{grid-column:1/-1;margin-bottom:var(--s1)}
+.gallery-link{display:block;color:inherit;text-decoration:none;border-radius:var(--r-md)}
+.gallery-link:focus-visible{outline:2px solid var(--brand-text);outline-offset:3px}
+.gallery-frame{position:relative;display:block;overflow:hidden;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);box-shadow:var(--e1)}
+.gallery-frame img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .5s var(--ease)}
+/* Ana ekran tarayıcı penceresi gibi çerçevelenir */
+.is-main .gallery-frame{border-radius:var(--r-lg);box-shadow:var(--e3)}
+.is-main .gallery-frame::before{
   content:"";display:block;height:26px;background-color:var(--surface-2);border-bottom:1px solid var(--line);
   background-image:radial-gradient(circle at 16px 13px,#FF5F57 4px,transparent 4.5px),radial-gradient(circle at 31px 13px,#FEBC2E 4px,transparent 4.5px),radial-gradient(circle at 46px 13px,#28C840 4px,transparent 4.5px);
 }
-.shot-desk img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.hero .shot-desk{border-color:var(--band-line)}
-@media (hover:hover){
-  .project .shot-desk{transition:transform .5s var(--ease)}
-  .project:hover .shot-desk{transform:translateY(-4px)}
+/* Büyüt simgesi: üzerine gelince belirir */
+.gallery-frame::after{
+  content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;
+  background:rgba(11,16,32,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/16px no-repeat;
+  opacity:0;transform:scale(.85);transition:opacity .25s var(--ease),transform .25s var(--ease)
 }
-.poster img{width:100%;aspect-ratio:300/533;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--e2);background:var(--surface-2)}
-.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);margin:0}
+.gallery-item:not(.is-main) .gallery-frame::after{width:28px;height:28px;right:6px;bottom:6px;background-size:13px}
+@media (hover:hover){
+  .gallery-link:hover .gallery-frame img{transform:scale(1.025)}
+  .gallery-link:hover .gallery-frame::after{opacity:1;transform:none}
+  .gallery-link:hover .gallery-label{color:var(--ink)}
+}
+.gallery-link:focus-visible .gallery-frame::after{opacity:1;transform:none}
+.gallery-label{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2);font-size:var(--t-xs);font-weight:600;color:var(--muted);line-height:1.3;transition:color .2s var(--ease)}
+.gallery-label b{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--brand-wash);color:var(--brand-text);font-size:.72rem;font-weight:700}
+/* Ana sayfa kartında etiketler gizli (yer dar); ekran okuyucu bağlantının aria-label'ını okur */
+.gallery-card .gallery-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gallery-card .gallery-item.is-main{margin-bottom:0}
+@media (hover:hover){
+  .project .gallery-card .is-main .gallery-frame{transition:transform .5s var(--ease)}
+  .project:hover .gallery-card .is-main .gallery-frame{transform:translateY(-3px)}
+}
+.case-visual .gallery{margin-bottom:var(--s2)}
+.article-body .gallery-grid{display:grid;gap:var(--s4) var(--s3);padding-left:0}
+.article-body .gallery-item{padding-left:0}
+.article-body .gallery-link{font-weight:inherit}
+
+/* ---------- 12b-3. Işık kutusu (büyük görsel) ---------- */
+.lightbox{
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:var(--s6) var(--s9);
+  border:0;background:rgba(5,7,15,.95);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;
+}
+.lightbox[open]{display:flex}
+.lightbox::backdrop{background:transparent}
+.lb-figure{margin:0;display:grid;justify-items:center;gap:var(--s3);max-width:min(1440px,100%);max-height:100%;min-width:0}
+.lb-media{display:grid;place-items:center;min-height:0}
+.lb-media img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);border-radius:var(--r-md);box-shadow:0 30px 80px -20px rgba(0,0,0,.8);background:#151C2E}
+.lb-cap{display:flex;gap:var(--s3);align-items:baseline;justify-content:center;flex-wrap:wrap;font-size:var(--t-sm);color:#C3CADB;text-align:center;max-width:70ch}
+.lb-count{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.lb-btn{
+  position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;
+  transition:background .2s var(--ease),transform .2s var(--ease)
+}
+.lb-btn svg{width:22px;height:22px}
+.lb-btn:hover{background:rgba(255,255,255,.18)}
+.lb-btn:focus-visible{outline:2px solid #A3B5FF;outline-offset:3px}
+.lb-close{top:var(--s4);right:var(--s4)}
+.lb-prev{left:var(--s5);top:50%;transform:translateY(-50%)}
+.lb-next{right:var(--s5);top:50%;transform:translateY(-50%)}
+.lightbox.is-single .lb-prev,.lightbox.is-single .lb-next{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .lightbox[open] .lb-media img{animation:lb-in .28s var(--ease) both}
+}
+@keyframes lb-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .lightbox{padding:var(--s8) var(--s3) var(--s9)}
+  .lb-prev,.lb-next{top:auto;bottom:var(--s4);transform:none}
+  .lb-prev{left:calc(50% - 60px)}
+  .lb-next{right:calc(50% - 60px)}
+  .lb-media img{max-height:calc(100dvh - 190px)}
+}
 .poster-row{
   display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,38%);gap:var(--s4);
   overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:var(--s3);
@@ -468,7 +574,7 @@ html[lang="tr"] .hero h1{font-size:clamp(1.9rem,.5rem + 3.6vw,3.2rem)}
 .own h3 a:hover{color:var(--brand-text)}
 .own p{color:var(--ink-2)}
 .own p+p{margin-top:var(--s3)}
-.own .posters{width:340px}
+.own .posters{width:450px}
 
 /* ---------- 13. Store rozetleri ---------- */
 .store-badges{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
@@ -855,7 +961,7 @@ table.legal-table th{background:var(--surface-2);font-weight:600}
   .trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .own{grid-template-columns:minmax(0,1fr)}
-  .own .posters{width:100%;max-width:400px;margin-inline:auto}
+  .own .posters{width:100%;max-width:480px;margin-inline:auto}
   .poster-row{grid-auto-columns:minmax(180px,62%)}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s7)}
   .hero-visual{max-width:460px}
@@ -892,6 +998,12 @@ table.legal-table th{background:var(--surface-2);font-weight:600}
   .post-nav .is-next{text-align:left}
   .legal-toc{columns:1}
   .hero-actions .btn{flex:1 1 160px}
+  .hero-mark{max-width:340px}
+  .hm-chip{font-size:.8rem;padding:6px var(--s3) 6px 6px}
+  .hm-ic{width:24px;height:24px}
+  .hm-ic svg{width:14px;height:14px}
+  .hm-chip-1{left:0}.hm-chip-2{right:0}.hm-chip-3{left:0}
+  .app-shots{gap:var(--s3)}
 }
 @media (max-width:520px){
   .trust-grid{grid-template-columns:minmax(0,1fr)}

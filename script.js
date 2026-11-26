@@ -468,8 +468,77 @@
   /* ============================================================
      Başlat — prerender sırasında analitik/rıza çalışmasın
      ============================================================ */
+  /* --------------------------------------------------------------
+     GALERİ — [data-gallery] içindeki a.gallery-link'ler büyütülür.
+     JS yoksa bağlantı büyük görseli doğrudan açar. Ok tuşları,
+     kaydırma (dokunmatik) ve Esc ile gezinilir; odak geri döner.
+     -------------------------------------------------------------- */
+  function initGallery() {
+    var groups = $$("[data-gallery]");
+    if (!groups.length || typeof HTMLDialogElement !== "function") return;
+    var tr = document.documentElement.lang === "tr";
+    var T = tr ? { close: "Kapat", prev: "Önceki görsel", next: "Sonraki görsel", label: "Görsel" }
+               : { close: "Close", prev: "Previous image", next: "Next image", label: "Image" };
+    var icon = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    var dlg = document.createElement("dialog");
+    dlg.className = "lightbox";
+    dlg.setAttribute("aria-label", T.label);
+    dlg.innerHTML =
+      '<button class="lb-btn lb-close" type="button" aria-label="' + T.close + '">' + icon("M6 6l12 12M18 6L6 18") + "</button>" +
+      '<button class="lb-btn lb-prev" type="button" aria-label="' + T.prev + '">' + icon("M15 5l-7 7 7 7") + "</button>" +
+      '<figure class="lb-figure"><div class="lb-media"></div><figcaption class="lb-cap"><span class="lb-count"></span><span class="lb-text"></span></figcaption></figure>' +
+      '<button class="lb-btn lb-next" type="button" aria-label="' + T.next + '">' + icon("M9 5l7 7-7 7") + "</button>";
+    document.body.appendChild(dlg);
+    var media = $(".lb-media", dlg), count = $(".lb-count", dlg), text = $(".lb-text", dlg);
+    var items = [], idx = 0, opener = null;
+
+    function show(i) {
+      idx = (i + items.length) % items.length;
+      var a = items[idx], pic = a.querySelector("picture");
+      var clone = pic ? pic.cloneNode(true) : document.createElement("img");
+      if (!pic) clone.src = a.href;
+      $$("source", clone).forEach(function (s) { s.setAttribute("sizes", "(max-width: 1500px) 100vw, 1440px"); });
+      var img = clone.tagName === "IMG" ? clone : clone.querySelector("img");
+      img.setAttribute("sizes", "(max-width: 1500px) 100vw, 1440px");
+      img.removeAttribute("loading");
+      media.replaceChildren(clone);
+      count.textContent = items.length > 1 ? (idx + 1) + " / " + items.length : "";
+      text.textContent = a.getAttribute("data-caption") || (img.getAttribute("alt") || "");
+      dlg.classList.toggle("is-single", items.length < 2);
+      dlg.classList.toggle("is-tall", +img.getAttribute("height") > +img.getAttribute("width"));
+    }
+    groups.forEach(function (g) {
+      on(g, "click", function (e) {
+        var a = e.target.closest && e.target.closest("a.gallery-link");
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
+        e.preventDefault();
+        items = $$("a.gallery-link", g);
+        opener = a;
+        show(items.indexOf(a));
+        dlg.showModal();
+      });
+    });
+    on($(".lb-close", dlg), "click", function () { dlg.close(); });
+    on($(".lb-prev", dlg), "click", function () { show(idx - 1); });
+    on($(".lb-next", dlg), "click", function () { show(idx + 1); });
+    on(dlg, "click", function (e) { if (e.target === dlg || e.target.classList.contains("lb-figure")) dlg.close(); });
+    on(dlg, "keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(idx - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(idx + 1); }
+    });
+    on(dlg, "close", function () { media.replaceChildren(); if (opener) opener.focus(); });
+    var x0 = null;
+    on(dlg, "pointerdown", function (e) { if (e.pointerType !== "mouse") x0 = e.clientX; });
+    on(dlg, "pointerup", function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50 && items.length > 1) show(idx + (dx < 0 ? 1 : -1));
+    });
+  }
+
   function boot() {
     initNav();
+    initGallery();
     initScrollState();
     initReveal();
     initSpy();
