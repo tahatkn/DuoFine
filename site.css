@@ -417,25 +417,28 @@ html[lang="tr"] .hero h1{font-size:clamp(1.9rem,.5rem + 3.6vw,3.2rem)}
 }
 .award svg{width:14px;height:14px;color:var(--brand);flex:none}
 
-/* ---------- 12b. Ekran kolajı (kapak, proje kartları, proje sayfaları) ----------
-   Masaüstü ekran görüntüsü tarayıcı çerçevesinde, telefon görüntüsü köşeye biner. */
-.shots{position:relative;padding-bottom:14%;margin:0}
+/* ---------- 12b. Ekran görüntüleri ve Common Ground afişleri ----------
+   Proje ekranı tarayıcı çerçevesinde; Common Ground için mağaza tanıtım afişleri. */
+.shots{margin:0}
 .shot-desk{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--e3)}
 .shot-desk::before{
   content:"";display:block;height:26px;background-color:var(--surface-2);border-bottom:1px solid var(--line);
   background-image:radial-gradient(circle at 16px 13px,#FF5F57 4px,transparent 4.5px),radial-gradient(circle at 31px 13px,#FEBC2E 4px,transparent 4.5px),radial-gradient(circle at 46px 13px,#28C840 4px,transparent 4.5px);
 }
 .shot-desk img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.shot-phone{position:absolute;right:-3%;bottom:0;width:26%;padding:5px;border-radius:22px;background:#0B0F1A;box-shadow:var(--e3);border:1px solid rgba(255,255,255,.08)}
-.shot-phone img{width:100%;aspect-ratio:1/2;object-fit:cover;object-position:top;border-radius:17px}
-.shots.is-left .shot-phone{right:auto;left:-3%}
 .hero .shot-desk{border-color:var(--band-line)}
 @media (hover:hover){
-  .project .shots .shot-phone{transition:transform .5s var(--ease)}
-  .project:hover .shots .shot-phone{transform:translateY(-6px)}
+  .project .shot-desk{transition:transform .5s var(--ease)}
+  .project:hover .shot-desk{transform:translateY(-4px)}
 }
-.phones{display:flex;gap:var(--s4);justify-content:center;margin:0}
-.phones .shot-phone{position:static;width:min(44%,220px)}
+.poster img{width:100%;aspect-ratio:300/533;object-fit:cover;border-radius:var(--r-lg);box-shadow:var(--e2);background:var(--surface-2)}
+.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);margin:0}
+.poster-row{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,38%);gap:var(--s4);
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:var(--s3);
+}
+.poster-row .poster{scroll-snap-align:start}
+.poster-row:focus-visible{outline:2px solid var(--brand-text);outline-offset:4px}
 
 /* ---------- 12c. Hizmetler ---------- */
 .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);list-style:none}
@@ -465,8 +468,7 @@ html[lang="tr"] .hero h1{font-size:clamp(1.9rem,.5rem + 3.6vw,3.2rem)}
 .own h3 a:hover{color:var(--brand-text)}
 .own p{color:var(--ink-2)}
 .own p+p{margin-top:var(--s3)}
-.own .phones{width:300px}
-.own .phones .shot-phone{width:50%}
+.own .posters{width:340px}
 
 /* ---------- 13. Store rozetleri ---------- */
 .store-badges{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
@@ -853,7 +855,8 @@ table.legal-table th{background:var(--surface-2);font-weight:600}
   .trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .own{grid-template-columns:minmax(0,1fr)}
-  .own .phones{width:100%;max-width:340px;margin-inline:auto}
+  .own .posters{width:100%;max-width:400px;margin-inline:auto}
+  .poster-row{grid-auto-columns:minmax(180px,62%)}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--s7)}
   .hero-visual{max-width:460px}
   .project,.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
@@ -880,8 +883,6 @@ table.legal-table th{background:var(--surface-2);font-weight:600}
   .nav-cta{text-align:center;padding:var(--s4)}
   .svc-grid,.values{grid-template-columns:minmax(0,1fr)}
   .own{padding:var(--s5)}
-  .shot-phone{border-radius:16px;padding:4px}
-  .shot-phone img{border-radius:12px}
   .section{padding-block:var(--s8)}
   .form{padding:var(--s5)}
   .form-row{grid-template-columns:1fr}
